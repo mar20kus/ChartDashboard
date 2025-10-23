@@ -228,21 +228,24 @@ class MainWindow(QMainWindow):
 		for tabConfig in groupData["tabs"]:
 			print(f"Creating tab: {tabConfig['title']}")
 			print(f"  URL: {tabConfig['url']}")
-			
+
 			webTab				= WebTabWidget(
 				tabConfig["title"],
 				tabConfig["url"],
 				tabConfig["refresh"]
 			)
 			self.webTabs.append(webTab)
-			
+
+			# Connect thumbnail signal
+			webTab.thumbnailReady.connect(self.onThumbnailReady)
+
 			# Try to load thumbnail from cache
 			cachedThumbnail		= self.thumbnailCache.loadThumbnail(tabConfig["url"])
 			if cachedThumbnail:
 				print(f"  Loaded cached thumbnail for: {tabConfig['title']}")
 			else:
 				print(f"  No cached thumbnail for: {tabConfig['title']}")
-			
+
 			# Add card with cached thumbnail or placeholder
 			self.cardView.addCard(tabConfig["title"], cachedThumbnail)
 		
@@ -405,6 +408,40 @@ class MainWindow(QMainWindow):
 		event.accept()
 	#--------------------------------------------------
 	# closeEvent ]/*}}}*/
+
+	# onThumbnailReady [/*{{{*/
+	#--------------------------------------------------
+	def onThumbnailReady(self, url, pixmap):
+		"""
+		Handle thumbnail ready signal from WebTabWidget.
+
+		Args:
+			url: URL of the tab
+			pixmap: Thumbnail pixmap
+		"""
+		print(f"MainWindow: Received thumbnail for URL: {url}")
+		print(f"  Pixmap size: {pixmap.width()}x{pixmap.height()}")
+
+		# Save to cache
+		success					= self.thumbnailCache.saveThumbnail(url, pixmap)
+		print(f"  Saved to cache: {success}")
+
+		# Find the corresponding tab index
+		tabIndex				= -1
+		for idx, webTab in enumerate(self.webTabs):
+			if webTab.url == url:
+				tabIndex		= idx
+				break
+
+		# Update card thumbnail
+		if tabIndex >= 0 and tabIndex < len(self.cardView.cards):
+			print(f"  Updating card {tabIndex}: {self.cardView.cards[tabIndex].title}")
+			self.cardView.cards[tabIndex].setThumbnail(pixmap)
+			print("  Card thumbnail updated successfully")
+		else:
+			print(f"  ERROR: Could not find card for tab index {tabIndex}")
+	#--------------------------------------------------
+	# onThumbnailReady ]/*}}}*/
 
 #--------------------------------------------------
 # MainWindow ]/*}}}*/

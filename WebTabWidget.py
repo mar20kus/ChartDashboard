@@ -17,7 +17,8 @@ __date__						= "$Date: 2025/10/05 09:00:00 $"
 #--------------------------------------------------
 from PyQt5.QtWidgets import QWidget, QVBoxLayout, QLineEdit
 from PyQt5.QtWebEngineWidgets import QWebEngineView
-from PyQt5.QtCore import QTimer, QUrl
+from PyQt5.QtCore import QTimer, QUrl, pyqtSignal
+from PyQt5.QtGui import QPixmap
 #--------------------------------------------------
 # Imports ]/*}}}*/
 
@@ -26,6 +27,8 @@ from PyQt5.QtCore import QTimer, QUrl
 #--------------------------------------------------
 class WebTabWidget(QWidget):
 	"""Widget containing a web view with auto-refresh capability."""
+
+	thumbnailReady = pyqtSignal(str, QPixmap)  # Emits (url, pixmap)
 
 	def __init__(self, title, url, refreshInterval=0, parent=None):
 		"""
@@ -174,7 +177,9 @@ class WebTabWidget(QWidget):
 				self._reloaded = True
 				QTimer.singleShot(1000, self.doAutoReload)
 			else:
-				print(f"[{self.title}] Already reloaded, skipping auto-reload")
+				print(f"[{self.title}] Already reloaded, capturing thumbnail in 500ms")
+				# After auto-reload, capture thumbnail
+				QTimer.singleShot(500, self.captureThumbnailAndEmit)
 		else:
 			print(f"[{self.title}] Loading FAILED!")
 			print(f"[{self.title}] URL: {self.url}")
@@ -189,6 +194,20 @@ class WebTabWidget(QWidget):
 		self.webView.reload()
 	#--------------------------------------------------
 	# doAutoReload ]/*}}}*/
+
+	# captureThumbnailAndEmit [/*{{{*/
+	#--------------------------------------------------
+	def captureThumbnailAndEmit(self):
+		"""Capture thumbnail and emit signal."""
+		print(f"[{self.title}] Capturing thumbnail automatically")
+		pixmap = self.webView.grab()
+		if not pixmap.isNull():
+			print(f"[{self.title}] Thumbnail captured: {pixmap.width()}x{pixmap.height()}")
+			self.thumbnailReady.emit(self.url, pixmap)
+		else:
+			print(f"[{self.title}] ERROR: Thumbnail capture failed (null pixmap)")
+	#--------------------------------------------------
+	# captureThumbnailAndEmit ]/*}}}*/
 
 #--------------------------------------------------
 # WebTabWidget ]/*}}}*/
