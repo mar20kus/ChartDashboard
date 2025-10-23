@@ -1,0 +1,14 @@
+#!/bin/bash
+#	Created:	Thu Oct 23 15:42:49 CEST 2025	by M. Biermaier	on linuxmelon-2
+#	Version:	Thu Oct 23 15:43:53 CEST 2025	on linuxmelon-2
+#	$Id: $
+
+#	Claude 4 Sonnet
+
+git config --global user.name "mar20kus"
+git config --global user.email "markus1@office-m.at"
+
+# :set ts=4 | set sw=4
+# vim: foldmethod=marker
+# vim: ts=4 sw=4
+# MB_VIEW

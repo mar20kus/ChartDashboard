@@ -1,0 +1,89 @@
+#!/bin/bash
+#	Created:	Wed Oct  1 17:45:58 CEST 2025	by M. Biermaier	on linuxmelon-2
+#	Version:	Thu Oct  2 17:26:52 CEST 2025	on linuxmelon-2
+#	$Id: $
+
+#	Main.py
+#	MainWindow.py
+#	ConfigManager.py
+#	WebTabWidget.py
+#	CardView.py
+#	GroupManagerDialog.py
+#	requirements.txt
+#	config.ini
+#	README.md
+
+#	cd_cardview_v2.py
+#	cd_config_v2.py
+#	cd_configini_v2.txt
+#	cd_groupmgr_v2.py
+#	cd_main_v2.py
+#	cd_mainwindow_v2.py
+#	cd_readme_v2.md
+#	cd_requirements_v2.txt
+#	cd_webtab_v2.py
+
+DEBUG=1
+
+for FILE in cd_*
+do
+	if [ $DEBUG ]
+	then
+		printf "%-30s [%s]\n" FILE: "$FILE"
+	fi
+
+	NEW_NAME=
+	case $FILE in
+		cd_main_v2.py)
+			NEW_NAME=Main.py
+			;;
+		cd_mainwindow_v2.py)
+			NEW_NAME=MainWindow.py
+			;;
+		cd_config_v2.py)
+			NEW_NAME=ConfigManager.py
+			;;
+		cd_webtab_v2.py)
+			NEW_NAME=WebTabWidget.py
+			;;
+# M.B. 2025-10-02
+#		cd_cardview_v2.py)
+#			mv "$FILE" CardView.py
+#			echo "Renamed: $FILE -> CardView.py"
+#			;;
+		cd_cardview_v3.py)
+			NEW_NAME=CardView.py
+			;;
+		cd_groupmgr_v2.py)
+			NEW_NAME=GroupManagerDialog.py
+			;;
+		cd_requirements_v2.txt)
+			NEW_NAME=requirements.txt
+			;;
+		cd_configini_v2.txt)
+			NEW_NAME=config.ini
+			;;
+		cd_readme_v2.md)
+			NEW_NAME=README.md
+			;;
+		cd_thumbcache.py)
+# M.B. 2025-10-02
+			NEW_NAME=ThumbnailCache.py
+			;;
+
+		*)
+			echo "Unknown file: $FILE"
+			;;
+	esac
+
+	if [ $NEW_NAME ]
+	then
+		mv "$FILE" $NEW_NAME
+		echo "Renamed: $FILE -> $NEW_NAME"
+	fi
+done
+
+# :set ts=4 | set sw=4
+# vim: foldmethod=marker
+# vim: ts=4 sw=4
+# MB_VIEW

@@ -1,0 +1,13 @@
+#!/bin/bash
+#	Created:	Sat Oct  4 13:08:06 CEST 2025	by M. Biermaier	on linuxmelon-2
+#	Version:	Sat Oct  4 13:09:46 CEST 2025	on linuxmelon-2
+#	$Id: $
+
+#	Claude 4 Sonnet
+
+rm ~/.cache/ChartDashboard/ChartDashboard/thumbnails/*.png
+
+# :set ts=4 | set sw=4
+# vim: foldmethod=marker
+# vim: ts=4 sw=4
+# MB_VIEW

@@ -1,0 +1,45 @@
+[Group1]
+name = Office-M
+rows = 2
+cols = 2
+
+[Group1.Tab1]
+title = Info-Charts-2020
+url = http://legacy2.office-m.lan/Info/Chart-2020.html
+refresh = 60
+
+[Group1.Tab2]
+title = Energy Monitor
+url = http://legacy2.office-m.lan/Local-EnergieMonitoring/energie-mon-WW-SourceAktM.html
+refresh = 300
+
+[Group1.Tab3]
+title = Temperature Data
+url = http://legacy2.office-m.lan/temp-data
+refresh = 120
+
+[Group1.Tab4]
+title = Shuttle Data
+url = http://shuttle.mboffice/Data/index.php
+refresh = 0
+
+[Group2]
+name = Raspberry Pi Monitors
+rows = 3
+cols = 3
+
+[Group2.Tab1]
+title = linuxmelon
+url = http://linuxmelon:8000
+refresh = 60
+
+[Group2.Tab2]
+title = linuxraspberry3
+url = http://linuxraspberry3:8000
+refresh = 60
+
+[Group2.Tab3]
+title = linuxraspberry4
+url = http://linuxraspberry4:8000
+refresh = 60
+

@@ -1,0 +1,30 @@
+#	Created:	Thu Oct  2 16:49:34 CEST 2025	by M. Biermaier	on linuxmelon-2
+#	Version:	Thu Oct  2 16:50:00 CEST 2025	on linuxmelon-2
+#	$Id: $
+
+
+# Constants [/*{{{*/
+#--------------------------------------------------
+...
+STYLESHEET_FILE					= ProgName + ".qss"
+#--------------------------------------------------
+# Constants ]/*}}}*/
+...
+	# StyleSheet [/*{{{*/
+	#--------------------------------------------------
+	try:
+		StylesheetFile			= open (STYLESHEET_FILE, "r")
+		StylesheetLines			= StylesheetFile.readlines ()
+		StylesheetFile.close ()
+		StylesheetLinesStr		= "".join (StylesheetLines)
+		App.setStyleSheet (StylesheetLinesStr)
+	except IOError:
+		PrintError ("Warning: Could not read Stylesheet form file \"%s\"." % STYLESHEET_FILE)
+	#--------------------------------------------------
+	# StyleSheet ]/*}}}*/
+...
+
+# :set ts=4 | set sw=4
+# vim: foldmethod=marker
+# vim: ts=4 sw=4
+# MB_VIEW

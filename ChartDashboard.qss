@@ -1,0 +1,309 @@
+/*
+#	Created:	Wed Sep 29 14:46:15 CEST 2021	by M. Biermaier	on linuxmelon
+#	Version:	Thu Oct  2 17:34:49 CEST 2025	on linuxmelon-2
+#	$Id: Energy-Plot-GUI.py.qss,v 1.2 2022/09/12 17:00:00 markus Exp $
+*/
+
+/*
+	Based on "markus@linuxmelon: ~/Python/ToDoQT/ToDoQT.py.qss,v 1.10 2019/05/16 23:00:01"
+	Based on "markus@linuxmelon: ~/Python/Check-OpenGL/Check-OpenGL.py.qss,v 1.2 2019/06/28 13:00:00"
+	Based on "markus@linuxmelon: ~/Python/Flight-OpenGL.dir/Flight_OpenGL.py.qss" (Mon Feb 15 16:15:17 CET 2021)
+	Based on "markus@linuxmelon: ~/Python/Notification.dir/Notify.py.qss,v 1.1 2021/03/26 10:00:00"
+	Based on "markus@linuxmelon: ~/TheCube/Energy-Plot-GUI.py.qss,v 1.1 2021/04/04 14:00:00"
+	Based on "markus@linuxmelon: ~/Python/BinData.dir/BinDataViewer.py.qss,v 1.1 2021/05/31 17:00:00"
+	Based on "markus@linuxmelon: ~/Python/MovAvgInt.dir/MovAvgInt.py-linuxmelon.qss,v 1.2 2021/07/17 08:00:02"
+	Based on "markus@linuxmelon: ~/Src/MemoryMonitorCpp/MemoryMonitor/MemoryMonitor-linuxmelon.qss,v 1.4 2021/08/26 15:00:00"
+	Based on "markus@linuxmelon: ~/Python/CheckBezier/CheckBezier3.py.qss"
+	Based on "markus@linuxmelon: ~/Python/PlanetarySystem.dir/PyQtTestShaderOpenGL/Frame_Mini_Shader_Sphere.py.qss,v 1.1 2022/08/04 17:00:00"
+	Based on "markus@linuxmelon-2: ~/Python/Check-Circle.dir/Circle-ChatGPT-3.py | Energy-Plot-GUI.py.qss,v 1.2 2022/09/12 17:00:00"
+*/
+
+/*
+https://doc.qt.io/archives/qt-4.8/stylesheet-examples.html
+
+assistant-qt4
+	- The Style Sheet Syntax
+*/
+
+/*
+# M.B. 2019-06-28
+It seems to be the only (simple) solution to set the focus color to "red" to
+improve the readability of the QFileDialog's NameField.
+*/
+:focus							{
+								border:						2px solid red;
+								color:						yellow;
+								}
+/*
+QMainWindow
+*/
+QWidget							{
+								background-color:			rgb(10, 10, 10);
+								background-image:			url("hg.jpg");
+								}
+/*
+# M.B. 2021-02-15
+Need this for floating state of QDockWidget.
+*/
+QDockWidget						{
+								color:						white;
+								background-color:			rgb(88, 88, 88);
+								background-image:			url("hg.jpg");
+								}
+
+/*
+# M.B. 2021-07-17
+*/
+/*
+QMenuBar						{ color:					white }
+*/
+QMenuBar						{
+								color:						white;
+								background-color:			rgb(88, 88, 88);
+								}
+QMenu							{
+								color:						white;
+								background-color:			rgb(88, 88, 88);
+/*
+# M.B. 2021-10-12
+*/
+								border:						2px solid yellow;
+								}
+/*
+# M.B. 2021-10-09
+*/
+QMenu:selected					{ color:					red; }
+
+/*
+QLabel							{ color:					white }
+*/
+QLabel:enabled					{ color:					white }
+QLabel:disabled					{ color:					grey }
+
+QGroupBox						{ color:					white }
+QTabBar							{ color:					white }
+QTabWidget						{ color:					white }
+
+/* FilterSet */
+QComboBox						{ color:					black }
+QComboBox QAbstractItemView:enabled		{
+								background-color:			rgb(10, 10, 10);
+								color:						white;
+/*
+# M.B. 2021-10-14
+*/
+								border:						2px solid yellow;
+								}
+/*
+# M.B. 2021-08-23
+*/
+QComboBox:selected				{
+								background-color:			blue;
+								}
+/*
+# M.B. 2021-04-11
+*/
+QComboBox:disabled				{
+								color:						grey;
+								}
+
+QStatusBar						{ color:					white }
+
+QLineEdit						{
+								background-color:			black;
+								color:						white;
+								}
+
+QTextEdit						{
+								border:						1px solid red;
+								background-color:			black;
+								color:						white;
+/*
+# M.B. 2022-08-04
+								font-family:				monospace;
+								font-size:					10pt;
+ */
+								}
+
+QTableView						{
+								border:						1px solid red;
+								gridline-color:				red;
+/*
+# M.B. 2021-03-26
+ */
+								color:						white;
+/*
+# M.B.  2021-08-26
+# ProcessSelector
+ */
+ 								alternate-background-color: rgb(88, 88, 88);
+								}
+/*
+ * Optional if we want the QHeaderView also colored.
+ */
+/*
+QHeaderView::section			{
+								border-style:				none;
+								border-left:				1px solid red;
+								}
+ */
+
+QPlainTextEdit					{
+								border:						1px solid red;
+								background-color:			black;
+								color:						white;
+								}
+
+QMessageBox						{ background-color:			rgb(88, 88, 88) }
+
+/*
+# M.B. 2019-05-07
+-----------------
+PreferencesDialog
+-----------------
+ */
+QDialog							{ background-color:			rgb(10, 10, 10) }
+QCheckBox:enabled				{
+								background-color:			rgb(10, 10, 10);
+								color:						white;
+								}
+/*
+# M.B. 2019-05-07
+# NOTE
+# Sub-Control "indicator" dosen't work, but image does.
+# See the following link
+# https://forum.qt.io/topic/14578/solved-stylesheets-giving-a-different-color-to-the-checkbox-indicator-than-the-text/3
+#...
+# For those who have the same problems, the icons are there:
+# http://www.mediafire.com/file/7alp9uzvul6vw11/check-icons.zip
+
+QCheckBox::indicator			{ color:					black }
+ */
+
+/*
+# M.B. 2021-04-10
+*/
+QDateTimeEdit:enabled			{
+								background-color:			rgb(10, 10, 10);
+								color:						white;
+								selection-background-color:	blue;
+								}
+QDateTimeEdit:disabled			{
+								color:						grey;
+								}
+
+QSpinBox:enabled				{
+								background-color:			rgb(10, 10, 10);
+								color:						white;
+								selection-background-color:	blue;
+								}
+
+/*
+# M.B. 2019-06-28
+ */
+QDoubleSpinBox:enabled			{
+								background-color:			rgb(88, 88, 88);
+								color:						white;
+								selection-background-color:	blue;
+								}
+
+/*
+# M.B. 2021-04-04
+ */
+QListView						{ color:					white }
+/*
+# M.B. 2021-04-18
+ */
+QPushButton						{
+								color:						white;
+								background-color:			rgb(88, 88, 88);
+								}
+/*
+# M.B. 2021-10-01
+NOTE "pressed" works but it's very little visible.
+ */
+QPushButton:pressed				{
+								color:						red;
+								border:						1px solid yellow;
+								}
+
+/*
+# M.B. 2021-04-08
+ */
+QTreeWidget						{ color:					white }
+QRadioButton					{ color:					white }
+/*
+QSpinBox						{ color:					white }
+ */
+QDateEdit						{ color:					white }
+QComboBox						{ color:					white }
+/*
+# M.B. 2021-04-10
+QDateTimeEdit					{ color:					white }
+ */
+/*
+# M.B. 2021-04-11
+ */
+*::down-button:enabled			{ image:					url(MB_images/down_arrow_bw.png); }
+*::up-button:enabled			{ image:					url(MB_images/up_arrow_bw.png); }
+*::down-button:disabled			{ image:					url(MB_images/down_arrow_disabled_bw.png); }
+*::up-button:disabled			{ image:					url(MB_images/up_arrow_disabled_bw.png); }
+
+QHeaderView						{ color:					white }
+
+/*
+# M.B. 2021-04-20
+# NOTE
+# Need this for QFileDialog
+ */
+QTreeView						{ color:					white }
+
+/*
+# M.B. 2021-07-14 - QSliderTicks-PROBLEM
+ */
+QSlider							{
+/*
+# I want to change ticks color.
+# "color" Works only on linuxcoconut (now) :-(
+ */
+								color:						white;
+								background-color:			rgb(88, 88, 88);
+								}
+
+/*
+# M.B. 2021-08-19
+*/
+QToolBar						{ background-color:			rgb(88, 88, 88); }
+/*
+# M.B. 2022-02-06
+QToolBar::handle				{ image:					url("Cube_128x128.png"); }
+*/
+QToolButton						{ color:					white; }
+QToolButton:pressed				{ color:					red; }
+QToolButton:checked				{
+								color:						red;
+								border:						1px solid yellow;
+								}
+/*
+# M.B. 2021-10-09
+*/
+QToolButton:disabled			{ color:					rgb(150, 150, 150); }
+
+/*
+# M.B. 2021-10-21
+*/
+QProgressBar					{	
+								background-color:			rgb(88, 88, 88);
+								color:						yellow;
+								}
+
+/*
+# M.B. 2021-10-23
+*/
+QFrame							{ color:					white }
+
+/*
+vim: filetype=css
+vim: ts=4 sw=4
+MB_VIEW
+*/

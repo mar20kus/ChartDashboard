@@ -1,0 +1,56 @@
+#!/bin/bash
+#	Created:	Thu Oct  2 17:57:10 CEST 2025	by M. Biermaier	on linuxmelon-2
+#	Version:	Thu Oct  2 18:10:48 CEST 2025	on linuxmelon-2
+#	$Id: $
+
+#	Claude 4 Sonnet
+
+#SEARCH="foo"
+#REPLACEMENT="bar"
+SEARCH="Oct 01"
+REPLACEMENT="Oct  1"
+
+# check if files provided
+if [ $# -eq 0 ]; then
+	echo "Usage: $0 <files>"
+	exit 1
+fi
+
+total=0
+
+# iterate over all provided files
+for file in "$@"; do
+	if [ ! -f "$file" ]; then
+		echo "Warning: $file not found, skipping"
+		continue
+	fi
+	
+	# check if pattern exists first
+	if grep -q "$SEARCH" "$file"; then
+		# count matches
+		count=$(grep -o "$SEARCH" "$file" | wc -l)
+		
+		# replace in file only if pattern found
+		sed -i "s/$SEARCH/$REPLACEMENT/g" "$file"
+		
+		total=$((total + count))
+		echo "$file: $count replacements"
+	fi
+done
+
+echo "Total: $total replacements"
+
+exit 0
+
+#--------------------------------------------------
+
+markus@linuxmelon-2: ~/ChartDashboard [1] $ ReplaceStringInFiles *py
+GroupManagerDialog.py: 2 replacements
+MainWindow.py: 2 replacements
+WebTabWidget.py: 2 replacements
+Total: 6 replacements
+
+# :set ts=4 | set sw=4
+# vim: foldmethod=marker
+# vim: ts=4 sw=4
+# MB_VIEW

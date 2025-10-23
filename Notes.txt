@@ -1,0 +1,58 @@
+#	Created:	Wed Oct  1 20:17:32 CEST 2025	by M. Biermaier	on linuxmelon-2
+#	Version:	Sat Oct  4 11:17:32 CEST 2025	on linuxmelon-2
+#	$Id: $
+
+[ ] Want to edit URL
+[x] StyleSheets (*.qss)
+
+Fri Oct  3 13:46:30 CEST 2025
+
+http://shuttle.mboffice/Data/Data-EnergyMonitor/Source.php?energy_plug_select=Plot-shelly2&energy_multiplier_select=1&energy_time_select=Days&energy_omit_select=None&energy_show=on&plot=1&Plot_Script=PlotPower&daysum_multiplier_select=1&daysum_time_select=Days
+
+#--------------------------------------------------
+
+Source.php?energy_plug_select=Plot-shelly2&energy_multiplier_select=1&energy_time_select=Days&energy_omit_select=None&energy_show=on&plot=1&Plot_Script=PlotPower&daysum_multiplier_select=1&daysum_time_select=Days
+
+#--------------------------------------------------
+
+# Vim:
+# :s/&//g
+Source.php?energy_plug_select=Plot-shelly2
+energy_multiplier_select=1
+energy_time_select=Days
+energy_omit_select=None
+energy_show=on
+plot=1
+Plot_Script=PlotPower
+daysum_multiplier_select=1
+daysum_time_select=Days
+
+#--------------------------------------------------
+
+Source.php?energy_plug_select	= Plot-shelly2
+energy_multiplier_select		= 1
+energy_time_select				= Days
+energy_omit_select				= None
+energy_show						= on
+plot							= 1
+Plot_Script						= PlotPower
+daysum_multiplier_select		= 1
+daysum_time_select				= Days
+
+cvs commit -m "Add parameter editor table and double-click edit support." GroupManagerDialog.py
+
+#--------------------------------------------------
+Sat Oct  4 11:17:49 CEST 2025
+
+[Hdd Temp] Loading progress: 0%
+js: Uncaught SyntaxError: Invalid left-hand side expression in postfix operation
+js: Uncaught SyntaxError: Invalid left-hand side expression in postfix operation
+[CPU Temp] Loading progress: 100%
+[CPU Temp] Loading finished successfully
+[Hdd Temp] Loading progress: 100%
+[Hdd Temp] Loading finished successfully
+
+# :set ts=4 | set sw=4
+# vim: foldmethod=marker
+# vim: ts=4 sw=4
+# MB_VIEW

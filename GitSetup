@@ -1,0 +1,47 @@
+#!/bin/bash
+#	Created:	Thu Oct 23 15:31:52 CEST 2025	by M. Biermaier	on linuxmelon-2
+#	Version:	Thu Oct 23 15:36:49 CEST 2025	on linuxmelon-2
+#	$Id: $
+
+#	Claude 4 Sonnet
+
+# init [/*{{{*/
+#--------------------------------------------------
+#	markus@linuxmelon-2: ~/ChartDashboard [1] $ git init
+#	hint: Using 'master' as the name for the initial branch. This default branch name
+#	hint: is subject to change. To configure the initial branch name to use in all
+#	hint: of your new repositories, which will suppress this warning, call:
+#	hint:
+#	hint:   git config --global init.defaultBranch <name>
+#	hint:
+#	hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+#	hint: 'development'. The just-created branch can be renamed via this command:
+#	hint:
+#	hint:   git branch -m <name>
+#	Initialized empty Git repository in /home/markus/ChartDashboard/.git/
+#--------------------------------------------------
+# init ]/*}}}*/
+
+# Git initialisieren (falls noch nicht geschehen)
+#git init
+
+# Alle Dateien zur Staging Area hinzufügen
+git add .
+
+# Ersten Commit erstellen
+git commit -m "Erster Commit"
+
+# Hauptbranch umbenennen (moderne Konvention)
+git branch -M main
+
+# Verbindung zu GitHub herstellen (URL von deinem neuen Repo)
+#git remote add origin https://github.com/DEIN-USERNAME/DEIN-REPO-NAME.git
+git remote add origin https://github.com/mar20kus/ChartDashboard.git
+
+# Hochladen zu GitHub
+git push -u origin main
+
+# :set ts=4 | set sw=4
+# vim: foldmethod=marker
+# vim: ts=4 sw=4
+# MB_VIEW

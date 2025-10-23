@@ -1,0 +1,20 @@
+#	RsyncExclude.
+#	Created:	Wed Oct  1 17:41:52 CEST 2025	by PrepareStandardDir 1.7 on linuxmelon-2
+#	Version:	Wed Oct  1 19:16:00 CEST 2025	on linuxmelon-2
+
+# SELF
+RsyncTarget
+
+# Links
+# M.B. 2021-09-20
+# We want to keep relative links created on linuxmelon
+#VimInit
+#VimMap.vim
+
+# Directories
+Oldies/
+CVS/
+
+# Temporaries
+*.TMP
+__pycache__

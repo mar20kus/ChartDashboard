@@ -1,0 +1,48 @@
+#	Created:	Thu Oct 23 15:34:33 CEST 2025	by M. Biermaier	on linuxmelon-2
+#	Version:	Thu Oct 23 15:34:33 CEST 2025	on linuxmelon-2
+#	$Id: $
+
+#	Claude 4 Sonnet
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Umgebungsvariablen
+.env
+.env.local
+
+# Logs
+*.log
+
+# OS-spezifisch
+.DS_Store
+Thumbs.db
+
+# Temporäre Dateien
+tmp/
+temp/
+*.tmp
+*.bak
+
+# :set ts=4 | set sw=4
+# vim: foldmethod=marker
+# vim: ts=4 sw=4
+# MB_VIEW

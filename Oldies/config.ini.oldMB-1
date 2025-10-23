@@ -1,0 +1,125 @@
+[Group1]
+name = Office-M
+rows = 2
+cols = 2
+
+[Group1.Tab1]
+title = Info-Charts-2020
+url = http://legacy2.office-m.lan/Info/Chart-2020.html
+refresh = 60
+
+[Group1.Tab2]
+title = Energy Monitor
+url = http://legacy2.office-m.lan/Local-EnergieMonitoring/energie-mon-WW-SourceAktM.html
+refresh = 300
+
+[Group1.Tab3]
+title = Temperature Data
+url = http://legacy2.office-m.lan/temp-data
+refresh = 120
+
+[Group1.Tab4]
+title = Shuttle Data
+url = http://shuttle.mboffice/Data/index.php
+refresh = 0
+
+[Group2]
+name = Raspberry Pi Monitors
+rows = 3
+cols = 3
+
+[Group2.Tab1]
+title = linuxmelon
+url = http://linuxmelon:8000
+refresh = 60
+
+[Group2.Tab2]
+title = linuxraspberry3
+url = http://linuxraspberry3:8000
+refresh = 60
+
+[Group2.Tab3]
+title = linuxraspberry4
+url = http://linuxraspberry4:8000
+refresh = 60
+
+[Group3]
+name = Energy Monitors
+rows = 3
+cols = 3
+
+[Group3.Tab1]
+title = shelly1
+url = http://shuttle.mboffice/Data/Data-EnergyMonitor/Source.php?energy_plug_select=Plot-shelly1&energy_multiplier_select=7&energy_time_select=Hours&energy_omit_select=Leading&energy_show=on&plot=1&Plot_Script=PlotPower&daysum_multiplier_select=1&daysum_time_select=Days
+refresh = 300
+
+[Group3.Tab2]
+title = shelly2
+url = http://shuttle.mboffice/Data/Data-EnergyMonitor/Source.php?energy_plug_select=Plot-shelly2&energy_multiplier_select=1&energy_time_select=Days&energy_omit_select=None&energy_show=on&plot=1&Plot_Script=PlotPower&daysum_multiplier_select=1&daysum_time_select=Days
+refresh = 300
+
+[Group3.Tab3]
+title = shelly3
+url = http://shuttle.mboffice/Data/Data-EnergyMonitor/Source.php?energy_plug_select=Plot-shelly3&energy_multiplier_select=12&energy_time_select=Hours&energy_omit_select=Leading&energy_show=on&Plot_Script=PlotPower&daysum_multiplier_select=1&daysum_time_select=Days&plot=0
+refresh = 300
+
+[Group3.Tab4]
+title = shelly4
+url = http://shuttle.mboffice/Data/Data-EnergyMonitor/Source.php?energy_plug_select=Plot-shelly4&energy_multiplier_select=12&energy_time_select=Hours&energy_omit_select=Leading&energy_show=on&Plot_Script=PlotPower&daysum_multiplier_select=1&daysum_time_select=Days&plot=0
+refresh = 300
+
+[Group3.Tab5]
+title = shelly5
+url = http://shuttle.mboffice/Data/Data-EnergyMonitor/Source.php?energy_plug_select=Plot-shelly5&energy_multiplier_select=1&energy_time_select=Hours&energy_omit_select=Leading&energy_show=on&Plot_Script=PlotPower&daysum_multiplier_select=1&daysum_time_select=Days&plot=0
+refresh = 300
+
+[Group3.Tab6]
+title = shelly6
+url = http://shuttle.mboffice/Data/Data-EnergyMonitor/Source.php?energy_plug_select=Plot-shelly6&energy_multiplier_select=1&energy_time_select=Hours&energy_omit_select=Leading&energy_show=on&Plot_Script=PlotPower&daysum_multiplier_select=1&daysum_time_select=Days&plot=0
+refresh = 300
+
+[Group4]
+name = DoCharts
+rows = 2
+cols = 3
+
+[Group4.Tab1]
+title = DoChart 2
+url = http://legacy2.office-m.lan/Data/LogData-Auto-Charts/DoChart.php?Shown=2
+refresh = 600
+
+[Group4.Tab2]
+title = DoChart 6
+url = http://legacy2.office-m.lan/Data/LogData-Auto-Charts/DoChart.php?Shown=6
+refresh = 600
+
+[Group4.Tab3]
+title = DoChart 9
+url = http://legacy2.office-m.lan/Data/LogData-Auto-Charts/DoChart.php?Shown=9
+refresh = 600
+
+[Group4.Tab4]
+title = DoChart 29
+url = http://legacy2.office-m.lan/Data/LogData-Auto-Charts/DoChart.php?Shown=29
+refresh = 600
+
+[Group4.Tab5]
+title = DoChart 28
+url = http://legacy2.office-m.lan/Data/LogData-Auto-Charts/DoChart.php?Shown=28
+refresh = 600
+
+[Group5]
+name = Sensor Logs
+rows = 2
+cols = 2
+
+[Group5.Tab1]
+title = CPU Temp
+url = http://shuttle.mboffice/Data/Data-SensorLogs/Source.php?sensor_select=Plot-CPUTemp&multiplier_select=3&sensor_time_select=Weeks&smooth_select=--PrmLgr=--SmoothTable&plot=2&Plot_Script=PlotTemp
+refresh = 300
+
+[Group5.Tab2]
+title = Hdd Temp
+url = http://shuttle.mboffice/Data/Data-SensorLogs/Source.php?sensor_select=Plot-HddTemp&multiplier_select=3&sensor_time_select=Weeks&smooth_select=&plot=2&Plot_Script=PlotTemp
+refresh = 300
+

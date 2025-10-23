@@ -1,0 +1,20 @@
+#!/bin/bash
+#	Created:	Sun Aug  8 12:39:34 CEST 2021	by M. Biermaier	on linuxcoconut
+#	Version:	Sat Oct  4 15:12:10 CEST 2025	on shuttle
+#	$Id: $
+
+#	Launch this file with:
+#	$ CVS-Job-Launch
+#	or
+#	$ at -f CVS-Job 17:00
+
+cd /home/markus/ChartDashboard
+
+cvs commit -m "Auto-reload tab when opening in full view to fix chart rendering." MainWindow.py
+cvs commit -m "Restore active group after closing group manager dialog." MainWindow.py
+
+exit 0
+
+cvs commit -m "Initial." Fix_Solar-WarmWater-Table
+
+exit 0
