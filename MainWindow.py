@@ -97,8 +97,15 @@ class MainWindow(QMainWindow):
 		# Web tab will be added here
 		self.fullViewContainer	= QVBoxLayout()
 		fullViewLayout.addLayout(self.fullViewContainer)
-		
+
 		self.stackedWidget.addWidget(self.fullViewWidget)
+
+		# Hidden container for web tabs to ensure they render properly
+		# This allows thumbnails to be captured correctly
+		self.hiddenWebContainer = QWidget()
+		self.hiddenWebLayout = QVBoxLayout()
+		self.hiddenWebContainer.setLayout(self.hiddenWebLayout)
+		self.hiddenWebContainer.setVisible(False)  # Hidden but allows rendering
 		
 		# Start with card view
 		self.stackedWidget.setCurrentIndex(0)
@@ -228,21 +235,28 @@ class MainWindow(QMainWindow):
 		for tabConfig in groupData["tabs"]:
 			print(f"Creating tab: {tabConfig['title']}")
 			print(f"  URL: {tabConfig['url']}")
-			
+
 			webTab				= WebTabWidget(
 				tabConfig["title"],
 				tabConfig["url"],
 				tabConfig["refresh"]
 			)
 			self.webTabs.append(webTab)
-			
+
+			# Connect thumbnail signal to handler
+			webTab.thumbnailCaptured.connect(self.onThumbnailCaptured)
+
+			# Add web tab to hidden container so it can render properly
+			# This ensures thumbnails can be captured correctly
+			self.hiddenWebLayout.addWidget(webTab)
+
 			# Try to load thumbnail from cache
 			cachedThumbnail		= self.thumbnailCache.loadThumbnail(tabConfig["url"])
 			if cachedThumbnail:
 				print(f"  Loaded cached thumbnail for: {tabConfig['title']}")
 			else:
 				print(f"  No cached thumbnail for: {tabConfig['title']}")
-			
+
 			# Add card with cached thumbnail or placeholder
 			self.cardView.addCard(tabConfig["title"], cachedThumbnail)
 		
@@ -255,6 +269,12 @@ class MainWindow(QMainWindow):
 	#--------------------------------------------------
 	def clearWebTabs(self):
 		"""Clear all web tabs."""
+		# Remove from hidden container
+		for i in reversed(range(self.hiddenWebLayout.count())):
+			widget				= self.hiddenWebLayout.itemAt(i).widget()
+			if widget:
+				self.hiddenWebLayout.removeWidget(widget)
+
 		for webTab in self.webTabs:
 			webTab.deleteLater()
 		self.webTabs			= []
@@ -318,16 +338,17 @@ class MainWindow(QMainWindow):
 	#--------------------------------------------------
 	def finishShowCardView(self):
 		"""Finish switching to card view after screenshot is captured."""
-		# Switch to card view
-		self.stackedWidget.setCurrentIndex(0)
-		
-		# Clear full view and detach widgets properly
+		# Move web tab back to hidden container before switching view
 		for i in reversed(range(self.fullViewContainer.count())):
 			widget				= self.fullViewContainer.itemAt(i).widget()
 			if widget:
 				self.fullViewContainer.removeWidget(widget)
-				widget.setParent(None)
-		
+				# Move back to hidden container instead of setting parent to None
+				self.hiddenWebLayout.addWidget(widget)
+
+		# Switch to card view
+		self.stackedWidget.setCurrentIndex(0)
+
 		# Reset current tab index
 		self.currentTabIndex	= -1
 	#--------------------------------------------------
@@ -338,28 +359,29 @@ class MainWindow(QMainWindow):
 	def showFullView(self, tabIndex):
 		"""
 		Show full view of a specific tab.
-		
+
 		Args:
 			tabIndex: Index of tab to show
 		"""
 		if 0 <= tabIndex < len(self.webTabs):
 			# Store current tab index
 			self.currentTabIndex = tabIndex
-			
+
 			# Clear existing content in full view and detach properly
 			for i in reversed(range(self.fullViewContainer.count())):
 				widget			= self.fullViewContainer.itemAt(i).widget()
 				if widget:
 					self.fullViewContainer.removeWidget(widget)
 					widget.setParent(None)
-			
-			# Add selected web tab to full view
+
+			# Get selected web tab and move it from hidden container to full view
 			webTab				= self.webTabs[tabIndex]
+			self.hiddenWebLayout.removeWidget(webTab)
 			self.fullViewContainer.addWidget(webTab)
-			
+
 			# Switch to full view
 			self.stackedWidget.setCurrentIndex(1)
-			
+
 			# Reload to ensure charts are rendered in visible context
 			print(f"Full View: Triggering reload for {webTab.title}")
 			QTimer.singleShot(500, webTab.refresh)
@@ -395,6 +417,35 @@ class MainWindow(QMainWindow):
 			webTab.refresh()
 	#--------------------------------------------------
 	# refreshAllTabs ]/*}}}*/
+
+	# onThumbnailCaptured [/*{{{*/
+	#--------------------------------------------------
+	def onThumbnailCaptured(self, url, pixmap):
+		"""
+		Handle thumbnail captured signal from WebTabWidget.
+
+		Args:
+			url: URL of the page
+			pixmap: Captured thumbnail
+		"""
+		print(f"MainWindow: Received thumbnail for URL: {url}")
+		print(f"  Pixmap size: {pixmap.width()}x{pixmap.height()}")
+
+		# Save thumbnail to cache
+		success = self.thumbnailCache.saveThumbnail(url, pixmap)
+		print(f"Saved thumbnail for: {url}")
+		print(f"  Saved to cache: {success}")
+
+		# Find the corresponding card and update it
+		for i, webTab in enumerate(self.webTabs):
+			if webTab.url == url:
+				if i < len(self.cardView.cards):
+					print(f"  Updating card {i}: {self.cardView.cards[i].title}")
+					self.cardView.cards[i].setThumbnail(pixmap)
+					print("  Card thumbnail updated successfully")
+				break
+	#--------------------------------------------------
+	# onThumbnailCaptured ]/*}}}*/
 
 	# closeEvent [/*{{{*/
 	#--------------------------------------------------
