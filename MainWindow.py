@@ -228,13 +228,17 @@ class MainWindow(QMainWindow):
 		for tabConfig in groupData["tabs"]:
 			print(f"Creating tab: {tabConfig['title']}")
 			print(f"  URL: {tabConfig['url']}")
-			
+
 			webTab				= WebTabWidget(
 				tabConfig["title"],
 				tabConfig["url"],
 				tabConfig["refresh"]
 			)
 			self.webTabs.append(webTab)
+
+			# Connect contentLoaded signal for automatic thumbnail refresh
+			tabIndex			= len(self.webTabs) - 1
+			webTab.contentLoaded.connect(lambda idx=tabIndex: self.updateThumbnail(idx))
 			
 			# Try to load thumbnail from cache
 			cachedThumbnail		= self.thumbnailCache.loadThumbnail(tabConfig["url"])
@@ -395,6 +399,46 @@ class MainWindow(QMainWindow):
 			webTab.refresh()
 	#--------------------------------------------------
 	# refreshAllTabs ]/*}}}*/
+
+	# updateThumbnail [/*{{{*/
+	#--------------------------------------------------
+	def updateThumbnail(self, tabIndex):
+		"""
+		Update thumbnail for a specific tab.
+
+		Args:
+			tabIndex: Index of tab to update
+		"""
+		if tabIndex < 0 or tabIndex >= len(self.webTabs):
+			return
+
+		# Only update if we're in card view (don't update the currently displayed tab)
+		if self.stackedWidget.currentIndex() != 0:
+			print(f"Skipping thumbnail update for tab {tabIndex} (not in card view)")
+			return
+
+		webTab					= self.webTabs[tabIndex]
+		print(f"Updating thumbnail for tab {tabIndex}: {webTab.title}")
+
+		def callback(pixmap):
+			print(f"  Screenshot captured for: {webTab.title}")
+			print(f"  Pixmap size: {pixmap.width()}x{pixmap.height()}")
+			if not pixmap.isNull():
+				# Save to cache
+				success			= self.thumbnailCache.saveThumbnail(webTab.url, pixmap)
+				print(f"  Saved to cache: {success}")
+
+				# Update card thumbnail
+				if tabIndex < len(self.cardView.cards):
+					print(f"  Updating card {tabIndex}: {self.cardView.cards[tabIndex].title}")
+					self.cardView.cards[tabIndex].setThumbnail(pixmap)
+					print("  Card thumbnail refreshed!")
+			else:
+				print("  ERROR: Pixmap is null!")
+
+		webTab.captureScreenshot(callback)
+	#--------------------------------------------------
+	# updateThumbnail ]/*}}}*/
 
 	# closeEvent [/*{{{*/
 	#--------------------------------------------------

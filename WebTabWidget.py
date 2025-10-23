@@ -17,7 +17,7 @@ __date__						= "$Date: 2025/10/05 09:00:00 $"
 #--------------------------------------------------
 from PyQt5.QtWidgets import QWidget, QVBoxLayout, QLineEdit
 from PyQt5.QtWebEngineWidgets import QWebEngineView
-from PyQt5.QtCore import QTimer, QUrl
+from PyQt5.QtCore import QTimer, QUrl, pyqtSignal
 #--------------------------------------------------
 # Imports ]/*}}}*/
 
@@ -26,6 +26,8 @@ from PyQt5.QtCore import QTimer, QUrl
 #--------------------------------------------------
 class WebTabWidget(QWidget):
 	"""Widget containing a web view with auto-refresh capability."""
+
+	contentLoaded = pyqtSignal()  # Signal emitted when content is loaded
 
 	def __init__(self, title, url, refreshInterval=0, parent=None):
 		"""
@@ -175,6 +177,9 @@ class WebTabWidget(QWidget):
 				QTimer.singleShot(1000, self.doAutoReload)
 			else:
 				print(f"[{self.title}] Already reloaded, skipping auto-reload")
+				# Emit signal after auto-reload is complete
+				print(f"[{self.title}] Emitting contentLoaded signal")
+				QTimer.singleShot(500, self.contentLoaded.emit)
 		else:
 			print(f"[{self.title}] Loading FAILED!")
 			print(f"[{self.title}] URL: {self.url}")
