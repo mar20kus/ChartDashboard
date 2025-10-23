@@ -15,9 +15,10 @@ __date__						= "$Date: 2025/10/05 09:00:00 $"
 
 # Imports [/*{{{*/
 #--------------------------------------------------
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QLineEdit
+from PyQt5.QtWidgets import QWidget, QVBoxLayout, QLineEdit, QApplication
 from PyQt5.QtWebEngineWidgets import QWebEngineView
 from PyQt5.QtCore import QTimer, QUrl
+from PyQt5.QtGui import QPixmap, QPainter
 #--------------------------------------------------
 # Imports ]/*}}}*/
 
@@ -30,7 +31,7 @@ class WebTabWidget(QWidget):
 	def __init__(self, title, url, refreshInterval=0, parent=None):
 		"""
 		Initialize WebTabWidget.
-		
+
 		Args:
 			title: Tab title
 			url: URL to load
@@ -38,14 +39,15 @@ class WebTabWidget(QWidget):
 			parent: Parent widget
 		"""
 		super().__init__(parent)
-		
+
 		self.title				= title
 		self.url				= url
 		self.refreshInterval	= refreshInterval
-		
+		self.thumbnailCallback	= None  # Callback for auto-generated thumbnails
+
 		self.initUI()
 		self.loadUrl()
-		
+
 		if self.refreshInterval > 0:
 			self.startAutoRefresh()
 
@@ -130,18 +132,57 @@ class WebTabWidget(QWidget):
 	#--------------------------------------------------
 	# stopAutoRefresh ]/*}}}*/
 
+	# setThumbnailCallback [/*{{{*/
+	#--------------------------------------------------
+	def setThumbnailCallback(self, callback):
+		"""
+		Set callback for auto-generated thumbnails.
+
+		Args:
+			callback: Function to call with (url, pixmap) when thumbnail is ready
+		"""
+		self.thumbnailCallback	= callback
+	#--------------------------------------------------
+	# setThumbnailCallback ]/*}}}*/
+
 	# captureScreenshot [/*{{{*/
 	#--------------------------------------------------
 	def captureScreenshot(self, callback):
 		"""
 		Capture screenshot of web view.
-		
+
 		Args:
 			callback: Function to call with QPixmap result
 		"""
-		# Grab the widget as pixmap
-		pixmap					= self.webView.grab()
-		callback(pixmap)
+		# Force widget update before capturing
+		self.webView.update()
+		self.update()
+
+		# Process all pending events to ensure rendering is complete
+		QApplication.processEvents()
+
+		def doCapture():
+			# Process events again before grabbing
+			QApplication.processEvents()
+
+			# Grab the entire widget (includes web content)
+			pixmap				= self.grab()
+
+			# Get URL bar height from actual widget
+			urlBarHeight		= self.urlBar.height()
+
+			# Crop to remove URL bar
+			if not pixmap.isNull() and pixmap.height() > urlBarHeight:
+				# Crop the top part (URL bar)
+				cropped			= pixmap.copy(0, urlBarHeight, pixmap.width(), pixmap.height() - urlBarHeight)
+				print(f"Captured screenshot: {cropped.width()}x{cropped.height()}")
+				callback(cropped)
+			else:
+				print(f"Captured screenshot (no crop): {pixmap.width()}x{pixmap.height()}")
+				callback(pixmap)
+
+		# Small delay to ensure rendering is complete
+		QTimer.singleShot(100, doCapture)
 	#--------------------------------------------------
 	# captureScreenshot ]/*}}}*/
 
@@ -175,6 +216,10 @@ class WebTabWidget(QWidget):
 				QTimer.singleShot(1000, self.doAutoReload)
 			else:
 				print(f"[{self.title}] Already reloaded, skipping auto-reload")
+				# After reload is complete, generate thumbnail if visible
+				if self.isVisible() and self.thumbnailCallback:
+					print(f"[{self.title}] Generating thumbnail in 2000ms")
+					QTimer.singleShot(2000, self.generateThumbnail)
 		else:
 			print(f"[{self.title}] Loading FAILED!")
 			print(f"[{self.title}] URL: {self.url}")
@@ -189,6 +234,23 @@ class WebTabWidget(QWidget):
 		self.webView.reload()
 	#--------------------------------------------------
 	# doAutoReload ]/*}}}*/
+
+	# generateThumbnail [/*{{{*/
+	#--------------------------------------------------
+	def generateThumbnail(self):
+		"""Generate thumbnail automatically after page load."""
+		print(f"[{self.title}] Generating thumbnail now")
+
+		def callback(pixmap):
+			if self.thumbnailCallback and not pixmap.isNull():
+				print(f"[{self.title}] Thumbnail generated: {pixmap.width()}x{pixmap.height()}")
+				self.thumbnailCallback(self.url, pixmap)
+			else:
+				print(f"[{self.title}] Thumbnail generation failed or no callback set")
+
+		self.captureScreenshot(callback)
+	#--------------------------------------------------
+	# generateThumbnail ]/*}}}*/
 
 #--------------------------------------------------
 # WebTabWidget ]/*}}}*/
