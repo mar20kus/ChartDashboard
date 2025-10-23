@@ -225,24 +225,37 @@ class MainWindow(QMainWindow):
 		self.cardView.setGridSize(groupData["rows"], groupData["cols"])
 		
 		# Create web tabs and cards
-		for tabConfig in groupData["tabs"]:
+		for tabIndex, tabConfig in enumerate(groupData["tabs"]):
 			print(f"Creating tab: {tabConfig['title']}")
 			print(f"  URL: {tabConfig['url']}")
-			
+
 			webTab				= WebTabWidget(
 				tabConfig["title"],
 				tabConfig["url"],
 				tabConfig["refresh"]
 			)
+
+			# Set up thumbnail callback for automatic thumbnail generation
+			def createCallback(idx):
+				def callback(url, pixmap):
+					# Save to cache
+					self.thumbnailCache.saveThumbnail(url, pixmap)
+					# Update card
+					if idx < len(self.cardView.cards):
+						self.cardView.cards[idx].setThumbnail(pixmap)
+						print(f"Auto-updated card {idx} thumbnail")
+				return callback
+
+			webTab.setThumbnailCallback(createCallback(tabIndex))
 			self.webTabs.append(webTab)
-			
+
 			# Try to load thumbnail from cache
 			cachedThumbnail		= self.thumbnailCache.loadThumbnail(tabConfig["url"])
 			if cachedThumbnail:
 				print(f"  Loaded cached thumbnail for: {tabConfig['title']}")
 			else:
 				print(f"  No cached thumbnail for: {tabConfig['title']}")
-			
+
 			# Add card with cached thumbnail or placeholder
 			self.cardView.addCard(tabConfig["title"], cachedThumbnail)
 		
@@ -308,9 +321,10 @@ class MainWindow(QMainWindow):
 					print("ERROR: Pixmap is null!")
 			
 			webTab.captureScreenshot(callback)
-		
-		# Small delay to ensure screenshot is captured before removing widget
-		QTimer.singleShot(200, self.finishShowCardView)
+
+		# Increased delay to ensure screenshot is captured before removing widget
+		# (captureScreenshot has internal 100ms delay + processing time)
+		QTimer.singleShot(500, self.finishShowCardView)
 	#--------------------------------------------------
 	# showCardView ]/*}}}*/
 
@@ -345,21 +359,21 @@ class MainWindow(QMainWindow):
 		if 0 <= tabIndex < len(self.webTabs):
 			# Store current tab index
 			self.currentTabIndex = tabIndex
-			
+
 			# Clear existing content in full view and detach properly
 			for i in reversed(range(self.fullViewContainer.count())):
 				widget			= self.fullViewContainer.itemAt(i).widget()
 				if widget:
 					self.fullViewContainer.removeWidget(widget)
 					widget.setParent(None)
-			
+
 			# Add selected web tab to full view
 			webTab				= self.webTabs[tabIndex]
 			self.fullViewContainer.addWidget(webTab)
-			
+
 			# Switch to full view
 			self.stackedWidget.setCurrentIndex(1)
-			
+
 			# Reload to ensure charts are rendered in visible context
 			print(f"Full View: Triggering reload for {webTab.title}")
 			QTimer.singleShot(500, webTab.refresh)
